@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "name": "Watercolor Ink / 水墨云间",
+  "author": "Codex + GPT Image reference",
+  "description": "宣纸、水墨、月色与山亭构成的图片型动态主题。",
+  "background": "#EDE7DA",
+  "elements": [
+    { "type": "image", "source": "assets/background.png", "fit": "cover", "x": 0, "y": 0, "width": 480, "height": 480, "opacity": 1 },
+
+    { "type": "rect", "x": 112, "y": 5, "width": 256, "height": 58, "color": "#F2EBDDFA", "secondaryColor": "#F2EBDD00", "strokeWidth": 0 },
+    { "type": "text", "x": 128, "y": 10, "width": 224, "text": "CODEX", "fontFamily": "ui", "fontWeight": "bold", "fontSize": 30, "color": "#102B55", "align": "center" },
+    { "type": "text", "x": 128, "y": 43, "width": 224, "text": "B240GT · INK", "fontFamily": "mono", "fontSize": 10, "color": "#345477", "align": "center" },
+
+    { "type": "rect", "x": 10, "y": 68, "width": 282, "height": 178, "color": "#071A3AF5", "secondaryColor": "#B8CBD9", "strokeWidth": 1 },
+    { "type": "text", "x": 28, "y": 82, "width": 246, "text": "5 HOUR LEFT", "fontFamily": "mono", "fontSize": 14, "color": "#EDE7D8", "align": "center" },
+    { "type": "text", "x": 25, "y": 104, "width": 252, "text": "{fiveHourPercent}", "fontFamily": "condensed", "fontWeight": "bold", "fontSize": 76, "color": "#F5F0E6", "align": "center" },
+    { "type": "progress", "x": 34, "y": 195, "width": 234, "height": 7, "value": "fiveHourRemaining", "color": "#88C7C9", "secondaryColor": "#263D5D" },
+    { "type": "text", "x": 30, "y": 211, "width": 238, "text": "RESET  {fiveHourReset}", "fontFamily": "mono", "fontSize": 14, "color": "#A8D9DA", "align": "center" },
+
+    { "type": "rect", "x": 299, "y": 68, "width": 171, "height": 178, "color": "#E1ECE6F6", "secondaryColor": "#557F89", "strokeWidth": 1 },
+    { "type": "text", "x": 308, "y": 82, "width": 153, "text": "7 DAYS LEFT", "fontFamily": "mono", "fontSize": 13, "color": "#174D58", "align": "center" },
+    { "type": "ring", "x": 384, "y": 151, "radius": 52, "strokeWidth": 8, "startAngle": -90, "sweepAngle": 360, "value": "weeklyRemaining", "color": "#438B8C", "secondaryColor": "#B8CFCA" },
+    { "type": "text", "x": 312, "y": 116, "width": 145, "text": "{weekPercent}", "fontFamily": "condensed", "fontWeight": "bold", "fontSize": 54, "color": "#15535B", "align": "center" },
+    { "type": "text", "x": 308, "y": 211, "width": 153, "text": "RESET {weekReset}", "fontFamily": "mono", "fontSize": 11, "color": "#2B6269", "align": "center" },
+
+    { "type": "rect", "x": 10, "y": 253, "width": 460, "height": 55, "color": "#F0EADDF6", "secondaryColor": "#718A96", "strokeWidth": 1 },
+    { "type": "statusIcon", "x": 30, "y": 280, "radius": 10, "color": "#2B8585", "secondaryColor": "#B8CFCA" },
+    { "type": "text", "x": 47, "y": 260, "width": 78, "text": "STATUS", "fontFamily": "mono", "fontSize": 8, "color": "#35596B" },
+    { "type": "text", "x": 47, "y": 275, "width": 78, "text": "{taskState}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 15, "color": "#185C61" },
+    { "type": "text", "x": 132, "y": 260, "width": 56, "text": "CPU", "fontFamily": "mono", "fontSize": 8, "color": "#35596B", "align": "center" },
+    { "type": "text", "x": 132, "y": 275, "width": 56, "text": "{cpuPercent}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 16, "color": "#102B55", "align": "center" },
+    { "type": "text", "x": 199, "y": 260, "width": 56, "text": "RAM", "fontFamily": "mono", "fontSize": 8, "color": "#35596B", "align": "center" },
+    { "type": "text", "x": 199, "y": 275, "width": 56, "text": "{ramPercent}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 16, "color": "#102B55", "align": "center" },
+    { "type": "text", "x": 265, "y": 260, "width": 67, "text": "CODEX", "fontFamily": "mono", "fontSize": 8, "color": "#35596B", "align": "center" },
+    { "type": "text", "x": 265, "y": 275, "width": 67, "text": "{codexMemoryMb}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 15, "color": "#102B55", "align": "center" },
+    { "type": "text", "x": 341, "y": 260, "width": 55, "text": "UPTIME", "fontFamily": "mono", "fontSize": 8, "color": "#35596B", "align": "center" },
+    { "type": "text", "x": 341, "y": 275, "width": 55, "text": "{uptime}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 14, "color": "#102B55", "align": "center" },
+    { "type": "text", "x": 405, "y": 260, "width": 52, "text": "ACTIVE", "fontFamily": "mono", "fontSize": 8, "color": "#35596B", "align": "center" },
+    { "type": "text", "x": 405, "y": 275, "width": 52, "text": "{activeTasks}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 16, "color": "#102B55", "align": "center" },
+
+    { "type": "rect", "x": 10, "y": 314, "width": 460, "height": 156, "color": "#EEE7DDF3", "secondaryColor": "#6D718E", "strokeWidth": 1 },
+    { "type": "text", "x": 28, "y": 326, "width": 350, "text": "CURRENT CODEX REPLY", "fontFamily": "mono", "fontSize": 10, "color": "#444A76" },
+    { "type": "text", "x": 28, "y": 348, "width": 348, "text": "{taskSummaryLine1}", "fontFamily": "ui", "fontSize": 17, "color": "#172C57" },
+    { "type": "text", "x": 28, "y": 376, "width": 348, "text": "{taskSummaryLine2}", "fontFamily": "ui", "fontSize": 17, "color": "#172C57" },
+    { "type": "line", "x": 388, "y": 326, "width": 0, "height": 90, "strokeWidth": 1, "color": "#858AA2" },
+    { "type": "text", "x": 398, "y": 329, "width": 56, "text": "ACTIVE", "fontFamily": "mono", "fontSize": 9, "color": "#444A76", "align": "center" },
+    { "type": "text", "x": 398, "y": 354, "width": 56, "text": "{activeTasks}", "fontFamily": "condensed", "fontWeight": "bold", "fontSize": 38, "color": "#172C57", "align": "center" },
+    { "type": "line", "x": 28, "y": 414, "width": 338, "height": 0, "strokeWidth": 1, "color": "#AAA7B0" },
+    { "type": "text", "x": 28, "y": 426, "width": 155, "text": "SYNC {syncTimeSeconds}", "fontFamily": "mono", "fontSize": 11, "color": "#3C4870" },
+    { "type": "text", "x": 197, "y": 426, "width": 170, "text": "TOKENS {totalTokensShort}", "fontFamily": "mono", "fontSize": 11, "color": "#3C4870" }
+  ]
+}

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>B240GT-Codex-Display-Setup</AssemblyName>
+    <Version>4.8.0</Version>
+    <AssemblyVersion>4.8.0.0</AssemblyVersion>
+    <FileVersion>4.8.0.0</FileVersion>
+    <ApplicationIcon>..\B240GT-Control\assets\b240gt-codex-icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\B240GT-Control\BuiltInThemeCatalog.cs" Link="BuiltInThemeCatalog.cs" />
+    <EmbeddedResource Include="Finish-Uninstall.ps1" LogicalName="Finish-Uninstall.ps1" />
+    <EmbeddedResource Include="Payload\fonts\*">
+      <LogicalName>Payload.fonts.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payload\themes\*.png">
+      <LogicalName>Payload.themes.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payload\B240GT-Control.exe" LogicalName="Payload.B240GT-Control.exe" />
+    <EmbeddedResource Include="Payload\THIRD-PARTY-NOTICES.md" LogicalName="Payload.THIRD-PARTY-NOTICES.md" />
+    <EmbeddedResource Include="Payload\b240gt-codex-icon-v202.ico" LogicalName="Payload.b240gt-codex-icon-v202.ico" />
+    <EmbeddedResource Include="Payload\pet-*.webp">
+      <LogicalName>Payload.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payload\theme-design-standard.txt" LogicalName="Payload.theme-design-standard.txt" />
+    <EmbeddedResource Include="Payload\b240gt-theme.schema.json" LogicalName="Payload.b240gt-theme.schema.json" />
+    <EmbeddedResource Include="Payload\neon-grid.json" LogicalName="Payload.neon-grid.json" />
+    <EmbeddedResource Include="Payload\terminal-matrix-v3.json" LogicalName="Payload.terminal-matrix-v3.json" />
+    <EmbeddedResource Include="Payload\watercolor-ink.b240gt-theme" LogicalName="Payload.watercolor-ink.b240gt-theme" />
+  </ItemGroup>
+</Project>

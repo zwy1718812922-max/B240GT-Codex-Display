@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.b240gt/theme.schema.json",
+  "title": "B240GT Custom Theme",
+  "type": "object",
+  "required": ["schemaVersion", "name", "background", "elements"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "enum": [1, 2] },
+    "name": { "type": "string", "minLength": 1, "maxLength": 48 },
+    "author": { "type": "string", "maxLength": 80 },
+    "description": { "type": "string", "maxLength": 240 },
+    "background": { "$ref": "#/$defs/color" },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 160,
+      "items": { "$ref": "#/$defs/element" }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+    },
+    "animation": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["pulse", "driftX", "driftY"] },
+        "amplitude": { "type": "number", "minimum": -120, "maximum": 120 },
+        "speed": { "type": "number", "minimum": 0, "maximum": 20 },
+        "phase": { "type": "number" }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["text", "rect", "line", "ellipse", "progress", "ring", "statusIcon", "image"] },
+        "x": { "type": "number", "minimum": -480, "maximum": 960 },
+        "y": { "type": "number", "minimum": -480, "maximum": 960 },
+        "width": { "type": "number", "minimum": 0, "maximum": 960 },
+        "height": { "type": "number", "minimum": 0, "maximum": 960 },
+        "radius": { "type": "number", "minimum": 0, "maximum": 480 },
+        "strokeWidth": { "type": "number", "minimum": 0, "maximum": 64 },
+        "fontSize": { "type": "number", "minimum": 6, "maximum": 180 },
+        "fontFamily": { "enum": ["ui", "condensed", "mono"] },
+        "fontWeight": { "enum": ["regular", "bold"] },
+        "color": { "$ref": "#/$defs/color" },
+        "secondaryColor": { "$ref": "#/$defs/color" },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "text": { "type": "string", "maxLength": 300 },
+        "value": { "type": "string", "maxLength": 64 },
+        "source": { "type": "string", "maxLength": 240 },
+        "fit": { "enum": ["cover", "contain", "stretch"] },
+        "align": { "enum": ["left", "center", "right"] },
+        "startAngle": { "type": "number" },
+        "sweepAngle": { "type": "number", "minimum": -720, "maximum": 720 },
+        "animation": { "$ref": "#/$defs/animation" }
+      }
+    }
+  }
+}

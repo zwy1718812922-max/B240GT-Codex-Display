@@ -1,0 +1,29 @@
+# .NET build and publish output
+**/bin/
+**/obj/
+**/publish/
+/B240GT-Setup/Payload/
+/release/
+/.build-appdata/
+
+# Local IDE state
+**/.vs/
+**/*.user
+**/*.suo
+
+# Generated previews and diagnostics
+/qa/
+/design-qa.md
+/B240GT-Control/design-qa/
+/B240GT-Control/design-qa.md
+*.log
+
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
+!.env.template
+/.codex/
+auth.json
+*.pfx
+*.p12

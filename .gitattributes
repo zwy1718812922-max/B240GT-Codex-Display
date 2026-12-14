@@ -1,0 +1,19 @@
+# Normalize source text; keep Windows launcher line endings.
+* text=auto
+*.cs text eol=lf
+*.csproj text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.ps1 text eol=lf
+*.cmd text eol=crlf
+*.vbs text eol=crlf
+
+# Artwork, fonts, and theme archives are binary source assets.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.b240gt-theme binary

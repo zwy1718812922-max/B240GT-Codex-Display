@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "name": "Watercolor Fidelity / 水墨原境",
+  "author": "User reference + Codex live overlay",
+  "description": "最大限度保留原始生图面板、笔触、图标与山水，只替换动态数据。",
+  "background": "#ECE7DC",
+  "elements": [
+    { "type": "image", "source": "assets/background.png", "fit": "cover", "x": 0, "y": 0, "width": 480, "height": 480, "opacity": 1 },
+
+    { "type": "rect", "x": 91, "y": 105, "width": 139, "height": 92, "color": "#061837FF", "secondaryColor": "#06183700", "strokeWidth": 0 },
+    { "type": "text", "x": 91, "y": 105, "width": 139, "text": "{fiveHourPercent}", "fontFamily": "condensed", "fontWeight": "bold", "fontSize": 76, "color": "#F3EEE4", "align": "center" },
+    { "type": "rect", "x": 143, "y": 214, "width": 91, "height": 24, "color": "#061837FF", "secondaryColor": "#06183700", "strokeWidth": 0 },
+    { "type": "text", "x": 143, "y": 215, "width": 91, "text": "{fiveHourReset}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 15, "color": "#9ED5D8", "align": "center" },
+
+    { "type": "rect", "x": 330, "y": 126, "width": 126, "height": 66, "color": "#CFE1DDFA", "secondaryColor": "#CFE1DD00", "strokeWidth": 0 },
+    { "type": "text", "x": 326, "y": 119, "width": 131, "text": "{weekPercent}", "fontFamily": "condensed", "fontWeight": "bold", "fontSize": 58, "color": "#15565E", "align": "center" },
+    { "type": "rect", "x": 382, "y": 214, "width": 78, "height": 24, "color": "#CFE1DDFA", "secondaryColor": "#CFE1DD00", "strokeWidth": 0 },
+    { "type": "text", "x": 382, "y": 216, "width": 78, "text": "{weekReset}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 13, "color": "#205D65", "align": "center" },
+
+    { "type": "rect", "x": 64, "y": 276, "width": 60, "height": 22, "color": "#EBE5D9FA", "secondaryColor": "#EBE5D900", "strokeWidth": 0 },
+    { "type": "text", "x": 64, "y": 278, "width": 60, "text": "{taskState}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 11, "color": "#165A5C", "align": "center" },
+    { "type": "statusIcon", "x": 39, "y": 282, "radius": 9, "color": "#2B8585", "secondaryColor": "#B8CFCA" },
+
+    { "type": "rect", "x": 155, "y": 279, "width": 42, "height": 20, "color": "#EEE9DDFF", "secondaryColor": "#EEE9DD00", "strokeWidth": 0 },
+    { "type": "text", "x": 155, "y": 279, "width": 42, "text": "{cpuPercent}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 14, "color": "#122F5B", "align": "center" },
+    { "type": "rect", "x": 227, "y": 279, "width": 44, "height": 20, "color": "#EEE9DDFF", "secondaryColor": "#EEE9DD00", "strokeWidth": 0 },
+    { "type": "text", "x": 227, "y": 279, "width": 44, "text": "{ramPercent}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 14, "color": "#122F5B", "align": "center" },
+    { "type": "rect", "x": 303, "y": 279, "width": 52, "height": 20, "color": "#EEE9DDFF", "secondaryColor": "#EEE9DD00", "strokeWidth": 0 },
+    { "type": "text", "x": 303, "y": 279, "width": 52, "text": "{codexMemoryMb}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 13, "color": "#122F5B", "align": "center" },
+    { "type": "rect", "x": 380, "y": 279, "width": 48, "height": 20, "color": "#EEE9DDFF", "secondaryColor": "#EEE9DD00", "strokeWidth": 0 },
+    { "type": "text", "x": 380, "y": 279, "width": 48, "text": "{uptime}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 12, "color": "#122F5B", "align": "center" },
+    { "type": "rect", "x": 443, "y": 279, "width": 28, "height": 20, "color": "#EEE9DDFF", "secondaryColor": "#EEE9DD00", "strokeWidth": 0 },
+    { "type": "text", "x": 443, "y": 279, "width": 28, "text": "{activeTasks}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 14, "color": "#122F5B", "align": "center" },
+
+    { "type": "rect", "x": 105, "y": 343, "width": 235, "height": 30, "color": "#E7DED4FA", "secondaryColor": "#E7DED400", "strokeWidth": 0 },
+    { "type": "rect", "x": 105, "y": 377, "width": 235, "height": 30, "color": "#E7DED4FA", "secondaryColor": "#E7DED400", "strokeWidth": 0 },
+    { "type": "text", "x": 108, "y": 348, "width": 229, "text": "{taskSummaryLine1}", "fontFamily": "ui", "fontSize": 18, "color": "#162D59" },
+    { "type": "text", "x": 108, "y": 381, "width": 229, "text": "{taskSummaryLine2}", "fontFamily": "ui", "fontSize": 18, "color": "#162D59" },
+    { "type": "rect", "x": 333, "y": 360, "width": 124, "height": 58, "color": "#E7DED4FA", "secondaryColor": "#E7DED400", "strokeWidth": 0 },
+    { "type": "text", "x": 376, "y": 365, "width": 78, "text": "{activeTasks}", "fontFamily": "condensed", "fontWeight": "bold", "fontSize": 42, "color": "#192B59", "align": "center" },
+
+    { "type": "rect", "x": 113, "y": 425, "width": 86, "height": 31, "color": "#E7DED4FA", "secondaryColor": "#E7DED400", "strokeWidth": 0 },
+    { "type": "text", "x": 113, "y": 429, "width": 86, "text": "{syncTimeSeconds}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 13, "color": "#34416D", "align": "center" },
+    { "type": "rect", "x": 238, "y": 425, "width": 104, "height": 31, "color": "#E7DED4FA", "secondaryColor": "#E7DED400", "strokeWidth": 0 },
+    { "type": "text", "x": 238, "y": 429, "width": 104, "text": "{totalTokensShort}", "fontFamily": "mono", "fontWeight": "bold", "fontSize": 14, "color": "#34416D", "align": "center" }
+  ]
+}

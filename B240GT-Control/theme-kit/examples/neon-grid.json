@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "name": "Neon Grid",
+  "author": "Theme Kit Example",
+  "description": "深蓝霓虹仪表盘，带呼吸光圈和实时额度。",
+  "background": "#050814",
+  "elements": [
+    {
+      "type": "ellipse",
+      "x": 240,
+      "y": 224,
+      "width": 330,
+      "height": 330,
+      "color": "#102B5A55",
+      "secondaryColor": "#00E5FF22",
+      "strokeWidth": 2,
+      "animation": { "type": "pulse", "amplitude": 4, "speed": 0.8, "phase": 0 }
+    },
+    {
+      "type": "text",
+      "x": 24,
+      "y": 18,
+      "width": 432,
+      "text": "CODEX / NEON GRID",
+      "fontFamily": "condensed",
+      "fontWeight": "bold",
+      "fontSize": 26,
+      "color": "#F4FAFF",
+      "align": "center"
+    },
+    {
+      "type": "ring",
+      "x": 240,
+      "y": 224,
+      "radius": 132,
+      "strokeWidth": 15,
+      "startAngle": -130,
+      "sweepAngle": 260,
+      "value": "fiveHourRemaining",
+      "color": "#00E5FF",
+      "secondaryColor": "#17304C"
+    },
+    {
+      "type": "text",
+      "x": 80,
+      "y": 146,
+      "width": 320,
+      "text": "5H LEFT",
+      "fontSize": 17,
+      "color": "#91A6C3",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 80,
+      "y": 174,
+      "width": 320,
+      "text": "{fiveHourPercent}",
+      "fontWeight": "bold",
+      "fontSize": 76,
+      "color": "#FFFFFF",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 80,
+      "y": 264,
+      "width": 320,
+      "text": "WEEK {weekPercent}  ·  RESET {fiveHourReset}",
+      "fontSize": 15,
+      "color": "#8E7CFF",
+      "align": "center"
+    },
+    {
+      "type": "progress",
+      "x": 52,
+      "y": 352,
+      "width": 376,
+      "height": 8,
+      "value": "weeklyRemaining",
+      "color": "#8E7CFF",
+      "secondaryColor": "#1A2037"
+    },
+    {
+      "type": "text",
+      "x": 52,
+      "y": 378,
+      "text": "CPU {cpuPercent}",
+      "fontFamily": "mono",
+      "fontSize": 15,
+      "color": "#A9B9CF"
+    },
+    {
+      "type": "text",
+      "x": 187,
+      "y": 378,
+      "text": "RAM {ramPercent}",
+      "fontFamily": "mono",
+      "fontSize": 15,
+      "color": "#A9B9CF"
+    },
+    {
+      "type": "statusIcon",
+      "x": 414,
+      "y": 389,
+      "radius": 9,
+      "color": "#00E5FF",
+      "secondaryColor": "#1A2037"
+    },
+    {
+      "type": "text",
+      "x": 310,
+      "y": 378,
+      "width": 88,
+      "text": "{taskState}",
+      "fontFamily": "mono",
+      "fontSize": 13,
+      "color": "#00E5FF",
+      "align": "right"
+    },
+    {
+      "type": "line",
+      "x": 52,
+      "y": 414,
+      "width": 376,
+      "height": 0,
+      "strokeWidth": 1,
+      "color": "#263552",
+      "secondaryColor": "#263552"
+    },
+    {
+      "type": "text",
+      "x": 52,
+      "y": 430,
+      "width": 376,
+      "text": "{taskSummary}",
+      "fontSize": 13,
+      "color": "#71839F",
+      "animation": { "type": "driftX", "amplitude": 3, "speed": 0.2, "phase": 0 }
+    }
+  ]
+}
