@@ -1,0 +1,32 @@
+name: 设备适配申请 / Device support request
+description: 提交其他型号的屏幕信息。Request support for another display.
+title: "[Device] "
+body:
+  - type: input
+    id: model
+    attributes:
+      label: 品牌、型号和硬件版本 / Brand, model and revision
+    validations:
+      required: true
+  - type: input
+    id: usb
+    attributes:
+      label: USB VID / PID
+      description: 只填 VID 和 PID，请勿提供序列号或完整设备路径。Omit serial numbers and device paths.
+      placeholder: VID_374A PID_A005
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: 屏幕分辨率及连接方式 / Resolution and connection
+  - type: textarea
+    id: notes
+    attributes:
+      label: 厂商软件版本与公开文档 / Vendor software and public documentation
+  - type: checkboxes
+    id: testing
+    attributes:
+      label: 实机验证 / Hardware testing
+      options:
+        - label: 我愿意协助验证兼容性 / I can help test this device.

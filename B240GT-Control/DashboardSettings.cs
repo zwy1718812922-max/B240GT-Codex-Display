@@ -17,7 +17,8 @@ internal sealed record DashboardSettings(
     PetAction? PetPreviewAction = null,
     DateTimeOffset? PetPreviewUntilUtc = null,
     int SettingsVersion = 5,
-    ColorCalibration? ColorCalibration = null);
+    ColorCalibration? ColorCalibration = null,
+    FrameRateMode FrameRate = FrameRateMode.Adaptive);
 
 internal sealed class DashboardSettingsStore(string? settingsPath = null)
 {
@@ -114,6 +115,7 @@ internal sealed class DashboardSettingsStore(string? settingsPath = null)
             : null,
         PetPreviewUntilUtc = settings.PetPreviewUntilUtc,
         ColorCalibration = (settings.ColorCalibration ?? ColorCalibration.Default).Normalize(),
+        FrameRate = Enum.IsDefined(settings.FrameRate) ? settings.FrameRate : FrameRateMode.Adaptive,
         SettingsVersion = 5
     };
 }

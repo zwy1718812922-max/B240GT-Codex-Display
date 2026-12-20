@@ -134,6 +134,15 @@ internal static class CalibrationUiChecks
                     Switch(page);
                     Check(((ColorOutputOptions)type.GetMethod("PreviewColorOptions", flags)!.Invoke(form, null)!).Calibration == ColorCalibration.Default, "Ordinary workspace preview stays uncorrected: " + page);
                 }
+                var modes = Field<ModernComboBox>("_frameRate");
+                Check(modes.Items.Count == 4 && modes.SelectedItem == modes.Items[0], "Adaptive selected by default");
+                Check(form.Controls.Find("CheckGitHubUpdate", true).Length == 1, "Manual GitHub check is available");
+                foreach (var index in new[] { 1, 2, 3, 0 })
+                {
+                    modes.SelectedItem = modes.Items[index];
+                    Check((int)new DashboardSettingsStore().Load().FrameRate == index, "Frame mode persists " + index);
+                }
+                Capture("system-frame-rate.png");
                 Switch("Calibration");
                 Check(Number("Blue").Value == 80, "Re-entering restores persisted controls");
                 Number("Blue").Value = 60; pattern.Checked = true; Call("PublishColorPreview");

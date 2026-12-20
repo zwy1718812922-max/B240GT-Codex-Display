@@ -1,0 +1,37 @@
+name: 故障反馈 / Bug report
+description: 报告连接、帧率、额度或界面异常。Report a reproducible problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请勿上传 auth.json、访问令牌或完整会话日志。请遮盖截图中的个人信息和任务标题。
+        Remove credentials, task titles and private details before posting.
+  - type: input
+    id: version
+    attributes:
+      label: 程序版本及 Windows 版本 / App and Windows versions
+      placeholder: v4.9.0 · Windows 11 x64
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备、主题、帧率模式 / Device, theme and frame mode
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现 / Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期和实际结果 / Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 已脱敏的诊断摘要 / Redacted diagnostics
+      description: 系统页可查看目标和实测 FPS。只粘贴相关的错误与计数。Include only relevant counters or error messages.

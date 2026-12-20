@@ -35,6 +35,7 @@ finally {
     Remove-Item -LiteralPath $directory.FullName -Force -Recurse
 }
 Set-Content -LiteralPath (Join-Path $output 'theme-test.flag') -Encoding ascii -Value $Theme
+Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination $output -Force
 Copy-Item -LiteralPath (Join-Path $root 'THIRD-PARTY-NOTICES.md') -Destination $output -Force
 $settings = Join-Path $env:LOCALAPPDATA 'Programs\B240GT-Control\dashboard-settings.json'
 if (Test-Path -LiteralPath $settings) {

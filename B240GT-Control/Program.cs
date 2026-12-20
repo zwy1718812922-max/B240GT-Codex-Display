@@ -285,6 +285,7 @@ try
         string? lastDisplayRecoveryReason = null;
         DateTimeOffset? lastDisplayRecoveryAt = null;
         var recoveryPolicy = new DisplayRecoveryPolicy();
+        var pacer = new DisplayFramePacer();
         double lastRenderMs = 0, lastScheduleMs = 0;
         var renderedFrame = new byte[FrameEncoder.FrameByteCount];
         var fallbackFrame = FrameEncoder.CreateTestPattern();
@@ -331,7 +332,8 @@ try
                 LastRenderMilliseconds: lastRenderMs, LastScheduleGapMilliseconds: lastScheduleMs,
                 LastLogAt: data.Snapshot.LastLogAt, LastQuotaAt: data.Snapshot.HasQuota ? data.Snapshot.UpdatedAt : null,
                 QuotaSource: data.Snapshot.QuotaSource, LastOnlineSuccessAt: data.Snapshot.LastOnlineSuccessAt,
-                LastOnlineError: data.Snapshot.LastOnlineError, UsingCachedQuota: data.Snapshot.UsingCachedQuota);
+                LastOnlineError: data.Snapshot.LastOnlineError, UsingCachedQuota: data.Snapshot.UsingCachedQuota,
+                TargetFps: pacer.Target, MeasuredFps: pacer.Actual);
         }
 
         TrySaveRuntime(runtimeStore, BuildRuntimeStatus(DashboardConnectionState.Starting));
@@ -352,25 +354,37 @@ try
                 lastSuccessfulFrameTimestamp = 0;
                 lastFrameGapMilliseconds = 0;
                 recoveryPolicy.Connected(started.Elapsed);
+                pacer = new DisplayFramePacer();
+                var staticGate = new StaticFrameGate();
                 TrySaveRuntime(runtimeStore, BuildRuntimeStatus(
                     DashboardConnectionState.Connected, dashboardDevice.DevicePath));
                 while (!stopped && (seconds == 0 || started.Elapsed < TimeSpan.FromSeconds(seconds)))
                 {
+                    var frameStart = started.Elapsed.TotalMilliseconds;
                     var renderStart = System.Diagnostics.Stopwatch.GetTimestamp();
                     lastScheduleMs = lastSuccessfulFrameTimestamp == 0 ? 0 :
                         System.Diagnostics.Stopwatch.GetElapsedTime(lastSuccessfulFrameTimestamp, renderStart).TotalMilliseconds;
                     var data = dataPump.Current;
+                    var now = DateTimeOffset.UtcNow;
+                    var output = colorPreviewStore.Resolve(settingsStore.Load().ColorCalibration, now);
+                    var targetChanged = pacer.Begin(data, now);
+                    if (targetChanged) staticGate.Reset();
+                    if (pacer.Target == 0 && !staticGate.NeedsRender(data, output, frameStart))
+                    {
+                        await Task.Delay(100);
+                        continue;
+                    }
 
                     try
                     {
                         renderer.RenderInto(
                             renderedFrame,
                             data.Snapshot, data.Metrics, data.Settings.Theme,
-                            started.Elapsed.TotalSeconds,
+                            pacer.Target == 0 ? 0 : frameStart / 1000d,
                             data.CustomTheme,
                             PetRenderOptions.FromSettings(
                                 data.Settings, data.ActivePetId),
-                            colorPreviewStore.Resolve(settingsStore.Load().ColorCalibration, DateTimeOffset.UtcNow));
+                            output);
                     }
                     catch (Exception renderError)
                     {
@@ -379,6 +393,11 @@ try
                             FrameEncoder.FrameByteCount);
                     }
 
+                    if (pacer.Target == 0 && !staticGate.Changed(renderedFrame, data, output, frameStart))
+                    {
+                        await Task.Delay(100);
+                        continue;
+                    }
                     var writeStarted = System.Diagnostics.Stopwatch.GetTimestamp();
                     lastRenderMs = System.Diagnostics.Stopwatch.GetElapsedTime(renderStart, writeStarted).TotalMilliseconds;
                     try
@@ -427,13 +446,15 @@ try
                     if (recoveryPolicy.WriteCompleted(started.Elapsed, lastUsbWriteMilliseconds) is { } reason)
                         throw new DisplayModeWatchdogException(reason);
 
-                    if (started.Elapsed >= nextStatusWrite)
+                    var measuring = pacer.Actual == 0;
+                    pacer.Sent(started.Elapsed.TotalMilliseconds, lastRenderMs + lastUsbWriteMilliseconds);
+                    if (targetChanged || (measuring && pacer.Actual > 0) || started.Elapsed >= nextStatusWrite)
                     {
                         TrySaveRuntime(runtimeStore, BuildRuntimeStatus(
                             DashboardConnectionState.Connected, dashboardDevice.DevicePath));
                         nextStatusWrite = started.Elapsed + TimeSpan.FromSeconds(10);
                     }
-                    await Task.Delay(100);
+                    await Task.Delay(pacer.DelayMs(frameStart, started.Elapsed.TotalMilliseconds));
                 }
             }
             catch (DisplayModeWatchdogException watchdogRecovery)

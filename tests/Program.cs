@@ -24,6 +24,12 @@ if (args.FirstOrDefault() == "--calibration-ui")
     return;
 }
 
+if (args is ["--theme-gallery", var galleryFolder])
+{
+    FrameRateChecks.ThemeGallery(galleryFolder);
+    return;
+}
+
 var checks = 0;
 void Check(bool condition, string name)
 {
@@ -54,6 +60,7 @@ Check(Parse("""{"secondary":{"usedPercent":25,"windowMinutes":10080,"resetsAt":1
 var now = DateTimeOffset.Now;
 QuotaFallbackChecks.Run(Check);
 RuntimeChecks.Run(Check);
+FrameRateChecks.Run(Check);
 RenderRegressionChecks.Run(Check);
 var snapshot = new CodexSnapshot(65, now.AddHours(3), 90, now.AddDays(4), 1234, 1,
     CodexTaskState.Running, "正在构建新的显示体验", now, HasFiveHourQuota: true, HasWeeklyQuota: true);

@@ -125,7 +125,9 @@ internal sealed record DashboardRuntimeStatus(
     string? QuotaSource = null,
     bool UsingCachedQuota = false,
     DateTimeOffset? LastOnlineSuccessAt = null,
-    string? LastOnlineError = null);
+    string? LastOnlineError = null,
+    int TargetFps = -1,
+    double MeasuredFps = 0);
 
 internal sealed class DashboardRuntimeStatusStore
 {

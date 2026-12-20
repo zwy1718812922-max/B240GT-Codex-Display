@@ -1,14 +1,47 @@
 # B240GT Codex 水冷屏控制中心
 
+简体中文 · [English](README.en.md)　[![Windows](https://github.com/zwy1718812922-max/B240GT-Codex-Display/actions/workflows/windows.yml/badge.svg)](https://github.com/zwy1718812922-max/B240GT-Codex-Display/actions/workflows/windows.yml)
+
 把 Codex 的剩余额度、重置倒计时和当前任务显示在 Valkyrie B240-GT 的 480 × 480 水冷屏上。控制中心运行在 Windows，通过 WinUSB 向屏幕发送画面。
 
-| 玄金天象 | 青绿山水 | 霓虹反应堆 |
-| :---: | :---: | :---: |
-| ![玄金天象主题，金色星仪环绕周额度](docs/themes/CelestialGold.png) | ![青绿山水主题，横向显示剩余额度](docs/themes/AzureMountains.png) | ![霓虹反应堆主题，蓝紫色环形进度条](docs/themes/NeonReactor.png) |
+**[下载 Windows x64 安装包](https://github.com/zwy1718812922-max/B240GT-Codex-Display/releases/latest/download/B240GT-Codex-Display-Setup.exe)**　[版本说明](https://github.com/zwy1718812922-max/B240GT-Codex-Display/releases/latest)　[SHA-256 校验值](https://github.com/zwy1718812922-max/B240GT-Codex-Display/releases/latest/download/SHA256.txt)
 
-上图由程序使用演示数据渲染。另有暖白极简和橙银流光两套内置主题，也可以导入自定义主题。
+| 玄金天象 | 青绿山水 | 霓虹反应堆 | 暖白极简 | 橙银流光 |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Celestial Gold](docs/themes/CelestialGold.gif) | ![Azure Mountains](docs/themes/AzureMountains.gif) | ![Neon Reactor](docs/themes/NeonReactor.gif) | ![Warm Paper](docs/themes/WarmPaper.gif) | ![Solar Chrome](docs/themes/SolarChrome.gif) |
 
-## 快速预览
+五套主题使用演示数据。点击动图可以查看大图。
+
+## 安装与升级
+
+1. 确认设备为 Valkyrie B240-GT，USB 标识为 `VID_374A / PID_A005`。完全退出 Myth.Cool，避免同时占用设备。
+2. 下载并运行 `B240GT-Codex-Display-Setup.exe`。安装包自带 .NET 运行时，会请求管理员权限并注册后台显示与设备恢复任务。旧版可直接覆盖安装，保留设置、导入主题和自启动偏好。
+3. 在控制中心单击主题预览，双击应用。打开「系统 → 检查更新」可以查询 GitHub 最新稳定版，确认后在浏览器打开下载页。程序不会自动安装更新。
+
+可在下载目录使用 PowerShell 核对哈希，输出应与同一版本的 `SHA256.txt` 一致。
+
+```powershell
+(Get-FileHash .\B240GT-Codex-Display-Setup.exe -Algorithm SHA256).Hash
+```
+
+## 水冷屏帧率
+
+在「系统 → 水冷屏帧率」选择模式。设置自动保存，后台无需重启。
+
+| 模式 | 刷新策略 |
+| --- | --- |
+| 智能调节（默认） | 待机 3 FPS，等待确认或任务刚结束时 8 FPS，执行任务时目标 15 FPS，持续高负载时降至 12 FPS |
+| 节能 | 动画以 3 FPS 为目标 |
+| 动画增强 | 动画以 20 FPS 为目标，实际速度取决于渲染和 USB 传输耗时 |
+| 静态 | 暂停动画，画面变化时刷新，另有定期保活帧 |
+
+无动态元素的画面自动按变化刷新。手动预览宠物动作时会临时恢复动画。实测帧率按约两秒内成功发送的帧数计算，系统页随后台状态更新。数值代表 USB 发送速度，无法测量液晶面板的实际刷新率。
+
+## 反馈
+
+[报告故障](https://github.com/zwy1718812922-max/B240GT-Codex-Display/issues/new?template=bug.yml) · [申请适配其他设备](https://github.com/zwy1718812922-max/B240GT-Codex-Display/issues/new?template=device.yml)
+
+## 从源码预览
 
 在 Windows x64 上安装 .NET 10 SDK，使用 PowerShell 7 打开项目根目录。以下命令打开动画预览窗口，无需连接水冷屏。取消勾选“同步最新任务数据”即可使用演示数据。
 
@@ -17,12 +50,6 @@ git clone https://github.com/zwy1718812922-max/B240GT-Codex-Display.git
 cd B240GT-Codex-Display
 dotnet run --project .\B240GT-Control\B240GT-Control.csproj -c Release -- --theme-test --theme CelestialGold
 ```
-
-## 连接水冷屏
-
-1. 确认设备为 Valkyrie B240-GT，USB 标识为 `VID_374A / PID_A005`。完全退出 Myth.Cool，避免同时占用设备。
-2. 在项目根目录执行 `.\Build-B240GT-Release.ps1`，随后运行 `release\B240GT-Codex-Display-Setup.exe`。安装器会请求管理员权限并注册后台显示与设备恢复任务。
-3. 打开控制中心。单击主题预览，双击应用。可以调整宠物位置、大小和动作，在色彩校准页保存实屏参数。
 
 ## 读数和数据来源
 
@@ -42,7 +69,7 @@ dotnet run --project .\tests\B240GT.Tests.csproj -c Release -- --theme-preview-u
 .\tests\SetupChecks.ps1
 ```
 
-测试生成的图片位于 `qa` 目录。安装器测试使用临时目录，无需安装或卸载现有版本。
+[Windows CI](.github/workflows/windows.yml) 会在主分支推送或收到拉取请求时运行测试和打包。构建产物位于 `release`。测试生成的图片位于 `qa` 目录。安装器测试使用临时目录，无需安装或卸载现有版本。
 
 ## 项目文档
 

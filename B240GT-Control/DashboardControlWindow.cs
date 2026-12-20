@@ -535,6 +535,7 @@ internal sealed partial class DashboardControlForm : Form
         card.Controls.Add(scrollHost);
         scrollHost.Content.BackColor = Color.Transparent;
         scrollHost.Content.Controls.Add(BuildServiceSection());
+        scrollHost.Content.Controls.Add(BuildFrameSection());
         scrollHost.Content.Controls.Add(BuildDiagnosticsSection());
         return card;
     }
@@ -882,7 +883,11 @@ internal sealed partial class DashboardControlForm : Form
         copy.Click += (_, _) => CopyDiagnostics();
         panel.Controls.Add(copy);
 
-        var folder = MakeButton("打开程序目录", 0, 148, InspectorControlWidth, 36, Violet);
+        var folder = MakeButton("打开程序目录", 0, 148, 190, 36, ElevatedSurface);
+        var updates = MakeButton("检查更新", 200, 148, 190, 36, Violet);
+        updates.Name = "CheckGitHubUpdate";
+        updates.Click += async (_, _) => await CheckForUpdatesAsync(updates);
+        panel.Controls.Add(updates);
         folder.Click += (_, _) => OpenFolder(AppPaths.DataFolder);
         panel.Controls.Add(folder);
         var version = MakeLabel($"B240GT Codex Display v{AppPaths.Version}", 8.5F,
@@ -1008,6 +1013,7 @@ internal sealed partial class DashboardControlForm : Form
         try
         {
             RefreshPetChoices(true);
+            _frameRate.SelectedItem = _frameRate.Items[(int)_currentSettings.FrameRate];
             _showPet.Checked = _currentSettings.ShowPet;
             _followCodexPet.Checked = _currentSettings.FollowCodexPet;
             _petSelector.Enabled = !_currentSettings.FollowCodexPet;
@@ -1711,6 +1717,10 @@ internal sealed partial class DashboardControlForm : Form
             _deviceStatus.ForeColor = Red;
         }
 
+        _fpsStatus.Text = running && fresh && runtime is { State: DashboardConnectionState.Connected, TargetFps: >= 0 }
+            ? $"{(runtime.TargetFps == 0 ? "按变化刷新" : $"目标 {runtime.TargetFps} FPS")}   ·   " +
+              (runtime.MeasuredFps > 0 ? $"实测 {runtime.MeasuredFps:0.0} FPS" : "测量中…")
+            : "连接水冷屏后显示实测帧率";
         _codexStatus.Text = QuotaStatus.Describe(_snapshot);
         _codexStatus.ForeColor = _snapshot is { HasQuota: true, UsingCachedQuota: false, LastOnlineError: null }
             ? Green : Color.FromArgb(245, 183, 87);
@@ -1756,6 +1766,8 @@ internal sealed partial class DashboardControlForm : Form
                 .AppendLine($"DashboardRunning: {DashboardProcessState.IsRunning()}")
                 .AppendLine($"RuntimeState: {runtime?.State.ToString() ?? "Unavailable"}")
                 .AppendLine($"LastFrame: {runtime?.LastFrameAt?.ToString("O") ?? "None"}")
+                .AppendLine($"FrameMode: {_currentSettings.FrameRate}")
+                .AppendLine($"TargetFps: {runtime?.TargetFps}  MeasuredFps: {runtime?.MeasuredFps:0.0}")
                 .AppendLine($"FramesSent: {runtime?.FramesSent ?? 0}")
                 .AppendLine($"LastFrameGapMs: {runtime?.LastFrameGapMilliseconds:0.0}")
                 .AppendLine($"MaxFrameGapMs: {runtime?.MaxFrameGapMilliseconds:0.0}")
@@ -1780,12 +1792,10 @@ internal sealed partial class DashboardControlForm : Form
                 .AppendLine($"DisplayModeRecoveries: {runtime?.DisplayModeRecoveries ?? 0}")
                 .AppendLine($"LastDisplayRecoveryReason: {runtime?.LastDisplayRecoveryReason ?? "None"}")
                 .AppendLine($"LastDisplayRecoveryAt: {runtime?.LastDisplayRecoveryAt?.ToString("O") ?? "None"}")
-                .AppendLine($"ActivePet: {_resolvedPetId}")
+                .AppendLine($"PetType: {(PetCatalog.IsBuiltIn(_resolvedPetId) ? "Built-in" : "Custom")}")
                 .AppendLine($"PetPosition: {_currentSettings.PetX},{_currentSettings.PetY}")
                 .AppendLine($"PetScale: {_currentSettings.PetScalePercent}%")
-                .AppendLine($"Theme: {_currentSettings.Theme}")
-                .AppendLine($"Settings: {AppPaths.SettingsFile}")
-                .AppendLine($"Log: {AppPaths.LogFile}");
+                .AppendLine($"Theme: {_currentSettings.Theme}");
             Clipboard.SetText(builder.ToString());
             SetToast("诊断信息已复制到剪贴板", Green);
         }

@@ -19,6 +19,8 @@ try {
     Confirm-InstallCheck ($resources -contains 'Finish-Uninstall.ps1') 'Embedded uninstall completion helper'
     $extract = Join-Path $testFolder 'extract'
     $program.GetMethod('ExtractPayload',$flags).Invoke($null,@($extract.PSObject.BaseObject))
+    Confirm-InstallCheck ((Get-FileHash -LiteralPath (Join-Path $extract 'LICENSE')).Hash -eq
+        (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot '..\LICENSE')).Hash) 'Installed MIT license matches source'
     $notice = Join-Path $PSScriptRoot '..\THIRD-PARTY-NOTICES.md'
     Confirm-InstallCheck ((Get-FileHash -LiteralPath (Join-Path $extract 'THIRD-PARTY-NOTICES.md')).Hash -eq
         (Get-FileHash -LiteralPath $notice).Hash) 'Unpacked notices match the original'

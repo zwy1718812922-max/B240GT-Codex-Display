@@ -124,6 +124,7 @@ internal static class Program
     private static void ExtractPayload(string staging)
     {
         Extract("Payload.B240GT-Control.exe", Path.Combine(staging, "B240GT-Control.exe"));
+        Extract("Payload.LICENSE", Path.Combine(staging, "LICENSE"));
         Extract("Payload.THIRD-PARTY-NOTICES.md", Path.Combine(staging, "THIRD-PARTY-NOTICES.md"));
         Extract("Payload.b240gt-codex-icon-v202.ico",
             Path.Combine(staging, "assets", "b240gt-codex-icon-v202.ico"));
@@ -439,7 +440,7 @@ internal static class Program
     {
         using var key = Registry.CurrentUser.CreateSubKey(UninstallKey);
         key.SetValue("DisplayName", "B240GT Codex Display");
-        key.SetValue("DisplayVersion", Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "4.8.0");
+        key.SetValue("DisplayVersion", Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "4.9.0");
         key.SetValue("Publisher", "B240GT Codex Display Project");
         key.SetValue("InstallLocation", InstallFolder);
         key.SetValue("DisplayIcon", Path.Combine(InstallFolder, "B240GT-Control.exe"));

@@ -6,9 +6,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>B240GT-Codex-Display-Setup</AssemblyName>
-    <Version>4.8.0</Version>
-    <AssemblyVersion>4.8.0.0</AssemblyVersion>
-    <FileVersion>4.8.0.0</FileVersion>
+    <Version>4.9.0</Version>
+    <AssemblyVersion>4.9.0.0</AssemblyVersion>
+    <FileVersion>4.9.0.0</FileVersion>
     <ApplicationIcon>..\B240GT-Control\assets\b240gt-codex-icon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
@@ -22,6 +22,7 @@
       <LogicalName>Payload.themes.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Payload\B240GT-Control.exe" LogicalName="Payload.B240GT-Control.exe" />
+    <EmbeddedResource Include="Payload\LICENSE" LogicalName="Payload.LICENSE" />
     <EmbeddedResource Include="Payload\THIRD-PARTY-NOTICES.md" LogicalName="Payload.THIRD-PARTY-NOTICES.md" />
     <EmbeddedResource Include="Payload\b240gt-codex-icon-v202.ico" LogicalName="Payload.b240gt-codex-icon-v202.ico" />
     <EmbeddedResource Include="Payload\pet-*.webp">

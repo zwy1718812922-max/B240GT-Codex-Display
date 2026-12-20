@@ -37,6 +37,7 @@ Copy-Item (Join-Path $app "theme-kit\b240gt-theme.schema.json") (Join-Path $payl
 Copy-Item (Join-Path $app "theme-kit\examples\neon-grid.json") (Join-Path $payload "neon-grid.json") -Force
 Copy-Item (Join-Path $app "theme-kit\examples\terminal-matrix-v3.json") (Join-Path $payload "terminal-matrix-v3.json") -Force
 Copy-Item (Join-Path $app "theme-kit\examples\watercolor-ink.b240gt-theme") (Join-Path $payload "watercolor-ink.b240gt-theme") -Force
+Copy-Item -LiteralPath (Join-Path $root "LICENSE") -Destination (Join-Path $payload "LICENSE") -Force
 Copy-Item (Join-Path $root "THIRD-PARTY-NOTICES.md") (Join-Path $payload "THIRD-PARTY-NOTICES.md") -Force
 
 dotnet restore (Join-Path $setup "B240GT-Setup.csproj") `
